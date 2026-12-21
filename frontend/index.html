@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoilAI — Soil Fertility Prediction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+
+<!-- =========================================================
+     AUTHENTICATION
+========================================================= -->
+
+<div id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <div class="brand-mark">S</div>
+
+        <h1>SoilAI</h1>
+
+        <p class="auth-subtitle">
+            Explainable soil fertility prediction
+        </p>
+
+
+        <div class="auth-tabs">
+
+            <button
+                class="auth-tab active"
+                data-auth="login"
+                type="button"
+            >
+                Login
+            </button>
+
+            <button
+                class="auth-tab"
+                data-auth="signup"
+                type="button"
+            >
+                Sign up
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <form id="loginForm" class="auth-form">
+
+            <label>
+                Username / Farmer ID
+
+                <input
+                    id="loginUsername"
+                    type="text"
+                    placeholder="Enter your username"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Password"
+                    required
+                >
+            </label>
+
+
+            <button
+                type="submit"
+                class="primary-btn full-btn"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- SIGNUP -->
+
+        <form
+            id="signupForm"
+            class="auth-form hidden"
+        >
+
+            <label>
+                Farmer name
+
+                <input
+                    id="signupName"
+                    type="text"
+                    placeholder="Enter your name"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Username / Farmer ID
+
+                <input
+                    id="signupUsername"
+                    type="text"
+                    placeholder="Choose a username"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Email / Mobile
+
+                <input
+                    id="signupContact"
+                    type="text"
+                    placeholder="Email or mobile number"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    id="signupPassword"
+                    type="password"
+                    placeholder="Create a password"
+                    required
+                >
+            </label>
+
+
+            <button
+                type="submit"
+                class="primary-btn full-btn"
+            >
+                Create farmer account
+            </button>
+
+        </form>
+
+
+        <p class="auth-note">
+            Local project environment
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
+<div
+    id="appScreen"
+    class="app-shell hidden"
+>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="logo-row">
+
+                <div class="brand-mark small">
+                    S
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        SoilAI
+                    </div>
+
+                    <div class="brand-caption">
+                        Field intelligence
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <nav class="main-nav">
+
+                <button
+                    class="nav-item active"
+                    data-page="overview"
+                    type="button"
+                >
+                    <span class="nav-icon">⌂</span>
+                    <span>Overview</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="analytics"
+                    type="button"
+                >
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="explainability"
+                    type="button"
+                >
+                    <span class="nav-icon">◎</span>
+                    <span>Explainability</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="crops"
+                    type="button"
+                >
+                    <span class="nav-icon">◫</span>
+                    <span>Crop recommendations</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="history"
+                    type="button"
+                >
+                    <span class="nav-icon">↺</span>
+                    <span>History</span>
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="connection-card">
+
+                <div class="status-dot"></div>
+
+                <div>
+
+                    <strong id="connectionText">
+                        Checking connection
+                    </strong>
+
+                    <span id="connectionSubtext">
+                        Backend status
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="themeToggle"
+                class="side-action"
+                type="button"
+            >
+                <span>◐</span>
+                <span>Appearance</span>
+            </button>
+
+
+            <button
+                id="logoutBtn"
+                class="side-action logout"
+                type="button"
+            >
+                <span>↪</span>
+                <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="eyebrow">
+                    SOIL MONITORING SYSTEM
+                </div>
+
+                <h1 id="pageTitle">
+                    Overview
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="location-pill">
+
+                    <span class="location-icon">
+                        ⌖
+                    </span>
+
+                    <span id="locationText">
+                        Location unavailable
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    U
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             OVERVIEW
+        ================================================== -->
+
+        <section
+            id="page-overview"
+            class="page active-page"
+        >
+
+
+            <!-- Prediction -->
+
+            <div class="hero-grid">
+
+                <div class="prediction-panel">
+
+                    <div class="panel-label">
+                        CURRENT FERTILITY STATUS
+                    </div>
+
+
+                    <div class="fertility-row">
+
+                        <div>
+
+                            <div
+                                id="fertilityValue"
+                                class="fertility-value"
+                            >
+                                Waiting
+                            </div>
+
+                            <div
+                                id="fertilityMessage"
+                                class="muted"
+                            >
+                                Waiting for valid soil measurements
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="fertilityBadge"
+                            class="fertility-badge neutral"
+                        >
+                            --
+                        </div>
+
+                    </div>
+
+
+                    <div class="prediction-meta">
+
+                        <div>
+
+                            <span>
+                                Confidence
+                            </span>
+
+                            <strong id="confidenceValue">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Model agreement
+                            </span>
+
+                            <strong id="agreementValue">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Last update
+                            </span>
+
+                            <strong id="lastUpdate">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Weather -->
+
+                <div class="weather-panel">
+
+                    <div class="panel-label">
+                        LOCAL WEATHER
+                    </div>
+
+
+                    <div class="weather-main">
+
+                        <div
+                            id="weatherTemp"
+                            class="weather-temp"
+                        >
+                            --°
+                        </div>
+
+
+                        <div>
+
+                            <strong id="weatherCondition">
+                                Waiting
+                            </strong>
+
+                            <span id="weatherDetails">
+                                Weather unavailable
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-footer">
+
+                        <span>
+                            Humidity
+                        </span>
+
+                        <strong id="weatherHumidity">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 INPUT SECTION
+            ================================================== -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Soil input
+                    </h2>
+
+                    <p>
+                        Use live IoT measurements or enter values manually
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-panel">
+
+
+                <!-- Input mode -->
+
+                <div class="input-mode-row">
+
+                    <div>
+
+                        <div class="input-title">
+                            Input mode
+                        </div>
+
+                        <div class="input-subtitle">
+                            Choose how field measurements are provided
+                        </div>
+
+                    </div>
+
+
+                    <div class="mode-switch">
+
+                        <button
+                            type="button"
+                            id="manualModeBtn"
+                            class="mode-btn active"
+                        >
+                            Manual entry
+                        </button>
+
+                        <button
+                            type="button"
+                            id="iotModeBtn"
+                            class="mode-btn"
+                        >
+                            IoT sensor
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Manual input -->
+
+                <div
+                    id="manualInputPanel"
+                    class="manual-input-panel"
+                >
+
+                    <div class="manual-note">
+
+                        <span class="note-icon">
+                            i
+                        </span>
+
+                        <span>
+                            Enter pH, moisture, temperature, nitrogen and CEC. GPS coordinates are detected automatically.
+                        </span>
+
+                    </div>
+
+
+                    <input id="manualLatitude" type="hidden">
+                    <input id="manualLongitude" type="hidden">
+
+                    <div class="manual-grid">
+
+
+                        <div class="input-field">
+
+                            <label for="manualPh">
+                                Soil pH
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    id="manualPh"
+                                    type="number"
+                                    min="0"
+                                    max="14"
+                                    step="0.1"
+                                    placeholder="e.g. 6.5"
+                                >
+
+                                <span>
+                                    pH
+                                </span>
+
+                            </div>
+
+                            <small>
+                                Typical range: 0–14
+                            </small>
+
+                        </div>
+
+
+
+                        <div class="input-field">
+
+                            <label for="manualMoisture">
+                                Soil moisture
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    id="manualMoisture"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="0.1"
+                                    placeholder="e.g. 42"
+                                >
+
+                                <span>
+                                    %
+                                </span>
+
+                            </div>
+
+                            <small>
+                                Enter percentage value
+                            </small>
+
+                        </div>
+
+
+
+                        <div class="input-field">
+
+                            <label for="manualTemperature">
+                                Temperature
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    id="manualTemperature"
+                                    type="number"
+                                    min="-50"
+                                    max="70"
+                                    step="0.1"
+                                    placeholder="e.g. 27"
+                                >
+
+                                <span>
+                                    °C
+                                </span>
+
+                            </div>
+
+                            <small>
+                                Field temperature
+                            </small>
+
+                        </div>
+
+                        <div class="input-field">
+                            <label for="manualNitrogen">Nitrogen</label>
+                            <div class="input-with-unit">
+                                <input id="manualNitrogen" type="number" min="0" step="0.01" placeholder="e.g. 174">
+                                <span>N</span>
+                            </div>
+                            <small>Enter measured nitrogen value</small>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="manualCec">CEC</label>
+                            <div class="input-with-unit">
+                                <input id="manualCec" type="number" min="0" step="0.01" placeholder="e.g. 140">
+                                <span>CEC</span>
+                            </div>
+                            <small>Cation exchange capacity</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-actions">
+
+                        <button
+                            id="useLocationBtn"
+                            type="button"
+                            class="secondary-btn"
+                        >
+                            Use my location
+                        </button>
+
+
+                        <button
+                            id="predictManualBtn"
+                            type="button"
+                            class="primary-btn"
+                        >
+                            Predict fertility
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- IoT panel -->
+
+                <div
+                    id="iotInputPanel"
+                    class="iot-input-panel hidden"
+                >
+
+                    <div class="iot-status">
+
+                        <div class="iot-status-left">
+
+                            <div class="iot-status-dot"></div>
+
+                            <div>
+
+                                <strong id="iotStatusText">
+                                    Waiting for sensor
+                                </strong>
+
+                                <span id="iotStatusSubtext">
+                                    Connect the Arduino to begin receiving data
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="iot-badge">
+                            IoT
+                        </span>
+
+                    </div>
+
+
+                    <div class="iot-readings">
+
+                        <div class="iot-reading">
+                            <span>Soil pH</span>
+                            <strong id="iotPH">--</strong>
+                            <small>pH</small>
+                        </div>
+
+                        <div class="iot-reading">
+
+                            <span>
+                                Moisture
+                            </span>
+
+                            <strong id="iotMoisture">
+                                --
+                            </strong>
+
+                            <small>
+                                %
+                            </small>
+
+                        </div>
+
+
+                        <div class="iot-reading">
+
+                            <span>
+                                Temperature
+                            </span>
+
+                            <strong id="iotTemperature">
+                                --
+                            </strong>
+
+                            <small>
+                                °C
+                            </small>
+
+                        </div>
+
+                        <div class="iot-reading">
+                            <span>Nitrogen (location raster)</span>
+                            <strong id="iotNitrogen">--</strong>
+                            <small>N</small>
+                        </div>
+
+                        <div class="iot-reading">
+                            <span>CEC (location raster)</span>
+                            <strong id="iotCec">--</strong>
+                            <small>CEC</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-actions">
+
+                        <button
+                            id="refreshSensorBtn"
+                            type="button"
+                            class="secondary-btn"
+                        >
+                            Refresh sensor
+                        </button>
+
+                        <button
+                            id="predictIotBtn"
+                            type="button"
+                            class="primary-btn"
+                        >
+                            Predict using IoT
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SOIL MEASUREMENTS
+            ================================================== -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Soil measurements
+                    </h2>
+
+                    <p>
+                        Current field and geospatial observations
+                    </p>
+
+                </div>
+
+
+                <div class="live-indicator">
+                    <span></span>
+                    LIVE
+                </div>
+
+            </div>
+
+
+            <div class="metric-grid">
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            pH
+                        </span>
+
+                        <span class="metric-symbol">
+                            pH
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="phValue"
+                        class="metric-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Soil acidity / alkalinity
+                    </div>
+
+                </div>
+
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            Temperature
+                        </span>
+
+                        <span class="metric-symbol">
+                            °C
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="temperatureValue"
+                        class="metric-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Field temperature
+                    </div>
+
+                </div>
+
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            Moisture
+                        </span>
+
+                        <span class="metric-symbol">
+                            %
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="moistureValue"
+                        class="metric-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Current soil moisture
+                    </div>
+
+                </div>
+
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            Nitrogen
+                        </span>
+
+                        <span class="metric-symbol">
+                            N
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="nitrogenValue"
+                        class="metric-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Available nitrogen
+                    </div>
+
+                </div>
+
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            CEC
+                        </span>
+
+                        <span class="metric-symbol">
+                            CEC
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="cecValue"
+                        class="metric-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Cation exchange capacity
+                    </div>
+
+                </div>
+
+
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span class="metric-label">
+                            Coordinates
+                        </span>
+
+                        <span class="metric-symbol">
+                            GPS
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="coordinatesValue"
+                        class="coordinate-value"
+                    >
+                        --
+                    </div>
+
+                    <div class="metric-description">
+                        Current field location
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MODEL COMPARISON
+            ================================================== -->
+
+            <div class="section-heading model-heading">
+
+                <div>
+
+                    <h2>
+                        Model comparison
+                    </h2>
+
+                    <p>
+                        Independent fertility predictions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="model-grid">
+
+                <div class="model-card">
+
+                    <div class="model-card-header">
+
+                        <span>
+                            LightGBM
+                        </span>
+
+                        <span class="model-tag">
+                            Gradient boosting
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="lgbPrediction"
+                        class="model-prediction"
+                    >
+                        --
+                    </div>
+
+
+                    <div class="model-confidence">
+
+                        <span>
+                            Confidence
+                        </span>
+
+                        <strong id="lgbConfidence">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="model-card">
+
+                    <div class="model-card-header">
+
+                        <span>
+                            CatBoost
+                        </span>
+
+                        <span class="model-tag">
+                            Gradient boosting
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="catPrediction"
+                        class="model-prediction"
+                    >
+                        --
+                    </div>
+
+
+                    <div class="model-confidence">
+
+                        <span>
+                            Confidence
+                        </span>
+
+                        <strong id="catConfidence">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANALYTICS
+        ================================================== -->
+
+        <section
+            id="page-analytics"
+            class="page"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        MODEL PERFORMANCE
+                    </div>
+
+                    <h2>
+                        Analytics
+                    </h2>
+
+                    <p>
+                        Prediction behaviour and recent soil observations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <div class="chart-card large">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Recent fertility predictions
+                            </h3>
+
+                            <p>
+                                Model output over recorded observations
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <canvas id="fertilityChart"></canvas>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Sensor trend
+                            </h3>
+
+                            <p>
+                                Moisture and temperature
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <canvas id="sensorChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        Total predictions
+                    </span>
+
+                    <strong id="totalPredictions">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        High fertility
+                    </span>
+
+                    <strong id="highCount">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Medium fertility
+                    </span>
+
+                    <strong id="mediumCount">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Low fertility
+                    </span>
+
+                    <strong id="lowCount">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXPLAINABILITY
+        ================================================== -->
+
+        <section
+            id="page-explainability"
+            class="page"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        MODEL TRANSPARENCY
+                    </div>
+
+                    <h2>
+                        Explainability
+                    </h2>
+
+                    <p>
+                        Understand which soil features influenced the prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="explanation-grid">
+
+
+                <!-- SHAP -->
+
+                <div class="explanation-card">
+
+                    <div class="explanation-header">
+
+                        <div>
+
+                            <h3>
+                                SHAP
+                            </h3>
+
+                            <p>
+                                Feature contribution to the prediction
+                            </p>
+
+                        </div>
+
+                        <span class="method-tag">
+                            SHAP
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="shapList"
+                        class="explanation-list"
+                    >
+
+                        <div class="empty">
+                            SHAP is waiting for a valid explanation.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LIME -->
+
+                <div class="explanation-card">
+
+                    <div class="explanation-header">
+
+                        <div>
+
+                            <h3>
+                                LIME
+                            </h3>
+
+                            <p>
+                                Local approximation of the prediction
+                            </p>
+
+                        </div>
+
+                        <span class="method-tag">
+                            LIME
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="limeList"
+                        class="explanation-list"
+                    >
+
+                        <div class="empty">
+                            LIME is waiting for a valid explanation.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="explanation-note">
+
+                <strong>
+                    How to read this
+                </strong>
+
+                <p>
+                    Larger feature contributions indicate stronger influence
+                    on the current model prediction. The explanation describes
+                    the model's decision and does not represent a causal claim.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CROP RECOMMENDATIONS
+        ================================================== -->
+
+        <section
+            id="page-crops"
+            class="page"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        AGRICULTURAL DECISION SUPPORT
+                    </div>
+
+                    <h2>
+                        Crop recommendations
+                    </h2>
+
+                    <p>
+                        Crops suggested from the current soil conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="cropRecommendation"
+                class="crop-recommendation"
+            >
+
+                <div class="empty">
+                    A valid fertility prediction is required.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HISTORY
+        ================================================== -->
+
+        <section
+            id="page-history"
+            class="page"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        FARMER RECORDS
+                    </div>
+
+                    <h2>
+                        Prediction history
+                    </h2>
+
+                    <p>
+                        Previous soil measurements and model predictions.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="refreshHistoryBtn"
+                    class="secondary-btn"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="history-card">
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Location
+                                </th>
+
+                                <th>
+                                    pH
+                                </th>
+
+                                <th>
+                                    Moisture
+                                </th>
+
+                                <th>
+                                    Temperature
+                                </th>
+
+                                <th>
+                                    Fertility
+                                </th>
+
+                                <th>
+                                    Confidence
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="historyBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="empty-cell"
+                                >
+                                    No prediction records yet.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/main.js?v=soil-history-iot-crops-2"></script>
+
+</body>
+</html>

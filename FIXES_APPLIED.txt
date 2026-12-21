@@ -1,0 +1,42 @@
+SoilAI update package
+
+Updated files:
+- backend/app.py
+  * Added GET/POST /api/location to persist GPS coordinates and return raster nitrogen/CEC.
+  * /api/latest now returns a frontend-friendly flattened sensor/prediction payload.
+  * /api/predict supports manual inputs (including manually entered nitrogen and CEC)
+    and IoT mode (latest Arduino pH/moisture/temperature plus raster-derived nitrogen/CEC).
+  * Prediction records continue to be saved to SQLite through the existing save_prediction flow.
+
+- frontend/index.html
+  * Added manual nitrogen and CEC inputs.
+  * Added IoT nitrogen and CEC live display cards.
+  * Added hidden coordinate fields used by existing manual location helper.
+
+- frontend/js/main.js
+  * Requests browser GPS automatically after app login.
+  * Saves coordinates to Flask and displays raster nitrogen/CEC values.
+  * Displays raster values in IoT panel.
+  * Handles nested prediction responses.
+
+- frontend/css/style.css
+  * Small responsive layout refinements only.
+
+- backend/advice_engine.py and arduino/sensor_reader.ino
+  * Preserved unchanged; existing advice engine already consumes pH, moisture,
+    nitrogen, CEC and temperature. Arduino continues to emit pH,moisture,temperature.
+
+Important deployment note:
+The TIFF files in the uploaded ZIP are Git LFS pointer files, not raster binaries.
+After cloning this project, install Git LFS and run:
+    git lfs install
+    git lfs pull
+before using raster extraction.
+
+Before running:
+1. Check SERIAL_PORT in config.py and set it to the Arduino's actual COM port.
+2. Ensure raster TIFF binaries have been downloaded with git lfs pull.
+3. Activate the project's virtual environment and install requirements.txt.
+4. Run: python backend/app.py
+
+The browser GPS prompt must be allowed. Localhost is a secure context for browser geolocation.
